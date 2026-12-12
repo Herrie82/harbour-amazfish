@@ -146,7 +146,8 @@ Item {
         }
 
         LabelPL {
-            width: parent.width
+            x: styler.themeHorizontalPageMargin
+            width: parent.width - styler.themeHorizontalPageMargin
             text: graphTitle
             wrapMode: Text.Wrap
 
@@ -359,6 +360,7 @@ Item {
                 id: textNoData
                 anchors.centerIn: parent
                 color: axisColor
+                font.pixelSize: styler.themeFontSizeLarge
                 text: qsTr("No data");
                 visible: noData
             }
