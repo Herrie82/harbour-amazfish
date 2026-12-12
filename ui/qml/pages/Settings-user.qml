@@ -7,7 +7,7 @@ PagePL {
     id: page
     title: qsTr("User Settings")
 
-    property string dob
+    property var dob
     property date wristScheduleStart
     property date wristScheduleEnd
 
@@ -18,9 +18,8 @@ PagePL {
         anchors.margins: styler.themePaddingMedium
         spacing: styler.themePaddingLarge
 
-        SectionHeaderPL {
-            text: qsTr("Personal data")
-        }
+        FormGroupPL {
+            title: qsTr("Personal data")
 
         TextFieldPL {
             id: fldName
@@ -29,17 +28,10 @@ PagePL {
             width: parent.width
         }
 
-        LabelPL {
-            id: lblDOB
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: qsTr("Birthday")
-
-        }
-        ButtonPL {
+        ValueButtonPL {
             id: btnDOB
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: parent.width - lblDOB.width - styler.themePaddingLarge
-            text: new Date(page.dob).toLocaleDateString();
+            label: qsTr("Birthday")
+            value: new Date(page.dob).toLocaleDateString();
 
             onClicked: {
                 var profile_DOB_date = new Date(AmazfishConfig.profileDOB);
@@ -84,9 +76,10 @@ PagePL {
             label: qsTr("Weight (kg): ") + value
         }
 
-        SectionHeaderPL {
-            text: qsTr("Personal preferences")
         }
+
+        FormGroupPL {
+            title: qsTr("Personal preferences")
 
         ComboBoxPL {
             id: cboWearLocation
@@ -122,6 +115,9 @@ PagePL {
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: styler.themePaddingSmall
+            // Only relevant with the scheduled option; otherwise the two time
+            // buttons show with no context.
+            visible: cboDisplayLiftWrist.currentIndex === 2
             ButtonPL {
                 id: btnLiftWristScheduleStart
                 text: new Date(page.wristScheduleStart).toTimeString();
@@ -184,9 +180,10 @@ PagePL {
             text: qsTr("Alert on fitness goal")
         }
 
-        SectionHeaderPL {
-            text: qsTr("Heartrate usage")
         }
+
+        FormGroupPL {
+            title: qsTr("Heartrate usage")
 
         TextSwitchPL {
             id: swHRMSleepSupport
@@ -202,6 +199,7 @@ PagePL {
             maximumValue: 60
             stepSize: 5
             label: qsTr("All day HRM interval (minutes): ") + (value < 0 ? "smart" : String(value))
+        }
         }
 
         ButtonPL {
