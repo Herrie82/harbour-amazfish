@@ -9,6 +9,11 @@ PagePL {
     id: page
     title: "Amazfish"
 
+    // LuneOS has no BluezQt: it scans with LuneOS.Bluetooth on its own page.
+    property url pairPage: ((typeof IS_LUNEOS !== "undefined") && (IS_LUNEOS === "YES"))
+                           ? Qt.resolvedUrl("PairDevicePageLuneOS.qml")
+                           : Qt.resolvedUrl("PairDevicePage.qml")
+
     function unpairAccepted() {
         DaemonInterfaceInstance.disconnect();
         DaemonInterfaceInstance.unpair()
@@ -27,10 +32,10 @@ PagePL {
             onClicked: {
                 if (AmazfishConfig.pairedAddress) {
                     var obj = app.pages.push(Qt.resolvedUrl("UnpairDeviceDialog.qml"));
-                    obj.acceptDestination = Qt.resolvedUrl("PairDevicePage.qml");
+                    obj.acceptDestination = page.pairPage;
                     obj.accepted.connect(unpairAccepted);
                 } else {
-                    app.pages.push(Qt.resolvedUrl("PairDevicePage.qml"));
+                    app.pages.push(page.pairPage);
                 }
             }
         }

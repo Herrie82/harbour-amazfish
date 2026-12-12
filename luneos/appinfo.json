@@ -1,0 +1,13 @@
+{
+    "id": "uk.co.piggz.amazfish",
+    "version": "1.0.0",
+    "vendor": "Adam Pigg",
+    "type": "native",
+    "main": "harbour-amazfish-ui",
+    "params": "",
+    "title": "Amazfish",
+    "icon": "icon.png",
+    "iconColor": "#007799",
+    "useLuneOSStyle": true,
+    "uiRevision": 2
+}

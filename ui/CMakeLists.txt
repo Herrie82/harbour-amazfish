@@ -53,6 +53,18 @@ add_executable(harbour-amazfish-ui
 
 find_package(Qt${QT_MAJOR} COMPONENTS Gui Widgets Quick Positioning Sql REQUIRED)
 
+# LuneOS selects its Qt Quick Controls style at runtime via QQuickStyle.
+if(FLAVOR STREQUAL "luneos")
+    find_package(Qt${QT_MAJOR} COMPONENTS QuickControls2 REQUIRED)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(LUNASERVICE REQUIRED luna-service2)
+    pkg_check_modules(GLIB REQUIRED glib-2.0)
+    pkg_check_modules(WEBOSAPP REQUIRED webos-application)
+    # The native app registers for the webOS lifecycle to receive the app
+    # menu; see src/luneoslifecycle.cpp.
+    target_sources(harbour-amazfish-ui PRIVATE ./src/luneoslifecycle.cpp)
+endif()
+
 target_compile_options(harbour-amazfish-ui PRIVATE -Wall -Wextra -Wpedantic)
 
 if(QT_MAJOR EQUAL 6)
@@ -91,6 +103,13 @@ target_link_libraries(harbour-amazfish-ui
   o2
   ${SAILFISH_LDFLAGS}
 )
+
+if(FLAVOR STREQUAL "luneos")
+    target_link_libraries(harbour-amazfish-ui PRIVATE Qt${QT_MAJOR}::QuickControls2
+        ${LUNASERVICE_LIBRARIES} ${GLIB_LIBRARIES} ${WEBOSAPP_LIBRARIES})
+    target_include_directories(harbour-amazfish-ui PRIVATE
+        ${LUNASERVICE_INCLUDE_DIRS} ${GLIB_INCLUDE_DIRS} ${WEBOSAPP_INCLUDE_DIRS})
+endif()
 
 if(FLAVOR STREQUAL "silica")
     target_include_directories(harbour-amazfish-ui PRIVATE

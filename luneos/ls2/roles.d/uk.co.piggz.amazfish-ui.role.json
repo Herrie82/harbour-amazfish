@@ -1,0 +1,16 @@
+{
+    "appId": "uk.co.piggz.amazfish",
+    "trustLevel": "oem",
+    "type": "regular",
+    "allowedNames": [
+        "uk.co.piggz.amazfish.ui"
+    ],
+    "permissions": [
+        {
+            "service": "uk.co.piggz.amazfish.ui",
+            "outbound": [
+                "com.webos.applicationManager"
+            ]
+        }
+    ]
+}

@@ -15,9 +15,16 @@
 
 #include <QLoggingCategory>
 #include <QStandardPaths>
+#ifdef flavor_luneos
+#include <QDesktopServices>
+#endif
 #include <QTranslator>
 #ifdef UUITK_EDITION
 #include <QFileInfo>
+#endif
+#ifdef flavor_luneos
+#include <QQuickStyle>
+#include "luneoslifecycle.h"
 #endif
 
 #include "datasource.h"
@@ -82,6 +89,18 @@ int main(int argc, char *argv[])
     QCoreApplication::setApplicationName("harbour-amazfish");
     QGuiApplication::setApplicationDisplayName("Amazfish");
 
+#ifdef flavor_luneos
+    // LuneOS ships its Qt Quick Controls look as the QtQuick.Controls.LuneOS
+    // style module. When launched by the app manager with "useLuneOSStyle" in
+    // appinfo.json, it sets QT_QUICK_CONTROLS_STYLE for us; this is the
+    // fallback for running the binary directly. The full module name is
+    // required - the short name "LuneOS" makes Qt look for a module by that
+    // name and fail.
+    if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE")) {
+        QQuickStyle::setStyle(QStringLiteral("QtQuick.Controls.LuneOS"));
+    }
+#endif
+
 #ifdef PROJECT_GIT_VERSION
     // Flatpak sets all file times to a constant, so Qt cannot see that QML in qrc changed. One cache per version.
     if (qEnvironmentVariableIsEmpty("QML_DISK_CACHE_PATH")) {
@@ -141,6 +160,14 @@ int main(int argc, char *argv[])
     view->rootContext()->setContextProperty("ENABLE_SYSTEMD", "YES");
 #endif
 
+    // Lets shared QML keep a webOS-only behaviour (e.g. live settings with no
+    // Save button) without changing the other flavours.
+#ifdef flavor_luneos
+    view->rootContext()->setContextProperty("IS_LUNEOS", "YES");
+#else
+    view->rootContext()->setContextProperty("IS_LUNEOS", "NO");
+#endif
+
 #ifdef MER_EDITION_SAILFISH
     view->setSource(QUrl("qrc:/qml/harbour-amazfish.qml"));
     view->show();
@@ -155,6 +182,23 @@ int main(int argc, char *argv[])
 
     if (QQuickWindow* window = qobject_cast<QQuickWindow*>(view->rootObjects().at(0))) {
         window->setIcon(QIcon(":/icons/172x172/harbour-amazfish-ui.png"));
+
+#ifdef flavor_luneos
+        // Register for the webOS app lifecycle so the status bar's app-menu
+        // button reaches us. Native apps do not get this from qml-runner, so
+        // we do it ourselves and feed the window's launchParams; see
+        // LuneOSLifecycle. The bus name is distinct from the daemon's.
+        static LuneOSLifecycle lifecycle(QStringLiteral("uk.co.piggz.amazfish"),
+                                         QStringLiteral("uk.co.piggz.amazfish.ui"));
+        lifecycle.setWindow(window);
+        lifecycle.start();
+
+        // Qt has no URL handler on LuneOS, so Qt.openUrlExternally() (the donate
+        // and OAuth links) does nothing. Route http/https through the lifecycle
+        // service, which opens them in the browser.
+        QDesktopServices::setUrlHandler(QStringLiteral("http"), &lifecycle, "openUrl");
+        QDesktopServices::setUrlHandler(QStringLiteral("https"), &lifecycle, "openUrl");
+#endif
     }
 
 #endif

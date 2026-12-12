@@ -1,0 +1,11 @@
+{
+    "uk.co.piggz.amazfish": [
+        "notification.management",
+        "mediacontroller.operation",
+        "mediacontroller.management"
+    ],
+    "uk.co.piggz.amazfish.music": [
+        "mediacontroller.operation",
+        "mediacontroller.management"
+    ]
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Amazfish smartwatch companion daemon
+After=bluetooth.target
+
+[Service]
+ExecStart=/usr/bin/harbour-amazfishd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

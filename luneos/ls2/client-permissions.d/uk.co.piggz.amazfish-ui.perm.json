@@ -1,0 +1,8 @@
+{
+    "uk.co.piggz.amazfish.ui": [
+        "application.operation",
+        "application.launcher",
+        "bluetooth.query",
+        "bluetooth.operation"
+    ]
+}

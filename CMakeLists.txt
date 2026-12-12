@@ -18,8 +18,8 @@ set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(GNUInstallDirs)
 include(FeatureSummary)
 
-# Kirigami uses Qt 6, the other flavors stay on Qt 5
-if(FLAVOR STREQUAL "kirigami")
+# Kirigami and LuneOS use Qt 6, the other flavors stay on Qt 5
+if(FLAVOR STREQUAL "kirigami" OR FLAVOR STREQUAL "luneos")
     set(QT_MAJOR 6)
 else()
     set(QT_MAJOR 5)
@@ -28,7 +28,7 @@ endif()
 find_package(Qt${QT_MAJOR} COMPONENTS Core Gui Quick Sql DBus LinguistTools REQUIRED)
 
 if(NOT DEFINED FLAVOR)
-    message(FATAL_ERROR "Please specify the platform using -DFLAVOR=platform as a CMake option. Supported platforms: kirigami, silica, qtcontrols, uuitk.")
+    message(FATAL_ERROR "Please specify the platform using -DFLAVOR=platform as a CMake option. Supported platforms: kirigami, silica, qtcontrols, uuitk, luneos.")
 elseif(FLAVOR STREQUAL "silica")
     add_definitions(-DMER_EDITION_SAILFISH)
     add_definitions(-DKF5CALENDARCORE) ### FIXME this should be in libwatchfish
@@ -42,8 +42,10 @@ elseif(FLAVOR STREQUAL "qtcontrols")
 elseif(FLAVOR STREQUAL "uuitk")
     add_definitions(-DUUITK_EDITION)
     add_subdirectory(click)
+elseif(FLAVOR STREQUAL "luneos")
+    add_definitions(-Dflavor_luneos)
 else()
-    message(FATAL_ERROR "Unsupported platform '${FLAVOR}'. Supported platforms: kirigami, silica, qtcontrols, uuitk.")
+    message(FATAL_ERROR "Unsupported platform '${FLAVOR}'. Supported platforms: kirigami, silica, qtcontrols, uuitk, luneos.")
 endif()
 
 # Allow manual override via cmake -DPROJECT_GIT_VERSION=v2.9.0

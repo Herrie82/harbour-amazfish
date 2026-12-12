@@ -1,0 +1,24 @@
+{
+    "exeName": "/usr/bin/harbour-amazfishd",
+    "trustLevel": "oem",
+    "type": "regular",
+    "allowedNames": [
+        "uk.co.piggz.amazfish",
+        "uk.co.piggz.amazfish.music"
+    ],
+    "permissions": [
+        {
+            "service": "uk.co.piggz.amazfish",
+            "outbound": [
+                "com.webos.notification",
+                "com.webos.service.mediacontroller"
+            ]
+        },
+        {
+            "service": "uk.co.piggz.amazfish.music",
+            "outbound": [
+                "com.webos.service.mediacontroller"
+            ]
+        }
+    ]
+}
