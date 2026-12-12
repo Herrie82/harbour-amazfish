@@ -16,6 +16,7 @@
         <file alias="./qml/components/platform/ExpandingSectionGroupPL.qml">./qml/components/platform.kirigami/ExpandingSectionGroupPL.qml</file>
         <file alias="./qml/components/platform/ExpandingSectionPL.qml">./qml/components/platform.kirigami/ExpandingSectionPL.qml</file>
         <file alias="./qml/components/platform/FileSelectorPL.qml">./qml/components/platform.kirigami/FileSelectorPL.qml</file>
+        <file alias="./qml/components/platform/FormGroupPL.qml">./qml/components/platform.kirigami/FormGroupPL.qml</file>
         <file alias="./qml/components/platform/FormLayoutPL.qml">./qml/components/platform.kirigami/FormLayoutPL.qml</file>
         <file alias="./qml/components/platform/IconButtonPL.qml">./qml/components/platform.kirigami/IconButtonPL.qml</file>
         <file alias="./qml/components/platform/IconPL.qml">./qml/components/platform.kirigami/IconPL.qml</file>

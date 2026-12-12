@@ -16,6 +16,7 @@
         <file alias="./qml/components/platform/ExpandingSectionGroupPL.qml">./qml/components/platform.qtcontrols/ExpandingSectionGroupPL.qml</file>
         <file alias="./qml/components/platform/ExpandingSectionPL.qml">./qml/components/platform.qtcontrols/ExpandingSectionPL.qml</file>
         <file alias="./qml/components/platform/FileSelectorPL.qml">./qml/components/platform.qtcontrols/FileSelectorPL.qml</file>
+        <file alias="./qml/components/platform/FormGroupPL.qml">./qml/components/platform.qtcontrols/FormGroupPL.qml</file>
         <file alias="./qml/components/platform/FormLayoutPL.qml">./qml/components/platform.qtcontrols/FormLayoutPL.qml</file>
         <file alias="./qml/components/platform/HeaderBarImpl.qml">./qml/components/platform.qtcontrols/HeaderBarImpl.qml</file>
         <file alias="./qml/components/platform/IconButtonPL.qml">./qml/components/platform.qtcontrols/IconButtonPL.qml</file>
