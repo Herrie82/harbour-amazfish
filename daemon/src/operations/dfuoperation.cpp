@@ -3,13 +3,16 @@
 #include "typeconversion.h"
 
 #include <QApplication>
+#ifdef HAVE_KARCHIVE
 #include <KArchive>
 #include <kzip.h>
 #include <KCompressionDevice>
+#endif
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QDataStream>
 
+#ifdef HAVE_KARCHIVE
 namespace {
 QString getFirmwareFileName(QByteArray& manifestData) {
     QJsonDocument manifestDocument = QJsonDocument::fromJson(manifestData);
@@ -53,6 +56,7 @@ uint16_t getFirmwareCrc(QByteArray& manifestData, bool& valid) {
     return crc;
 }
 }
+#endif // HAVE_KARCHIVE
 
 DfuOperation::DfuOperation(const AbstractFirmwareInfo* info, QBLEService* service, AbstractDevice* device)
     : m_info(info)
@@ -74,6 +78,10 @@ DfuOperation::~DfuOperation()
 
 bool DfuOperation::probeArchive()
 {
+#ifndef HAVE_KARCHIVE
+    qWarning() << Q_FUNC_INFO << "built without KArchive: firmware update is not supported";
+    return false;
+#else
     QByteArray zippedFwBytes = m_info->bytes();
     QDataStream in(&zippedFwBytes, QIODevice::ReadOnly);
     KCompressionDevice dev(in.device(), false, KCompressionDevice::CompressionType::None);
@@ -120,6 +128,7 @@ bool DfuOperation::probeArchive()
     qDebug() << "Firmware file name : " << firmwareFileName << " (CRC : " << m_crc16 <<")";
 
     return true;
+#endif // HAVE_KARCHIVE
 }
 
 void DfuOperation::start()

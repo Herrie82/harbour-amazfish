@@ -1,14 +1,18 @@
 #include "adafruitblefsworker.h"
 #include "adafruitblefsoperation.h"
 
+#ifdef HAVE_KARCHIVE
 #include <KArchive>
 #include <kzip.h>
 #include <KCompressionDevice>
+#endif
 #include <QDataStream>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonDocument>
+#include <QDebug>
 
+#ifdef HAVE_KARCHIVE
 namespace
 {
     KZip openArchive(QByteArray& bytes)
@@ -52,6 +56,7 @@ namespace
         return it != list.end();
     }
 }
+#endif // HAVE_KARCHIVE
 
 BleFsWorker::BleFsWorker(const AbstractFirmwareInfo *info, QObject *parent) : QObject(parent), info{info}
 {
@@ -68,6 +73,12 @@ BleFsWorker::~BleFsWorker()
 
 void BleFsWorker::updateFiles(AdafruitBleFsOperation* service, int transferMtu)
 {
+#ifndef HAVE_KARCHIVE
+    Q_UNUSED(service);
+    Q_UNUSED(transferMtu);
+    qWarning() << Q_FUNC_INFO << "built without KArchive: resource upload is not supported";
+    return;
+#else
     // Open ZIP file
     auto archiveBytes = info->bytes();
 
@@ -181,6 +192,7 @@ void BleFsWorker::updateFiles(AdafruitBleFsOperation* service, int transferMtu)
             service->downloadProgress((100.0f / totalSize) * progressSize);
         }
     }
+#endif // HAVE_KARCHIVE
 }
 
 std::vector<AdafruitBleFsOperation::File> BleFsWorker::getRemoteFileList(AdafruitBleFsOperation* service, QString path)

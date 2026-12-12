@@ -1,8 +1,10 @@
 #include "zepposfirmwareinfo.h"
 #include "uihhcontainer.h"
+#ifdef HAVE_KARCHIVE
 #include <KArchive>
 #include <kzip.h>
 #include <KCompressionDevice>
+#endif
 #include <QDebug>
 #include <QDataStream>
 #include <QUrl>
@@ -27,6 +29,9 @@ bool ZeppOSFirmwareInfo::supportedOnDevice(const QString &device) const
 
 bool ZeppOSFirmwareInfo::isEpoZip()
 {
+#ifndef HAVE_KARCHIVE
+    return false;
+#else
     qDebug() << Q_FUNC_INFO;
     QDataStream in(&m_bytes, QIODevice::ReadOnly);
     KCompressionDevice dev(in.device(), false, KCompressionDevice::CompressionType::None);
@@ -54,10 +59,14 @@ bool ZeppOSFirmwareInfo::isEpoZip()
     }
 
     return false;
+#endif // HAVE_KARCHIVE
 }
 
 bool ZeppOSFirmwareInfo::isBrmZip()
 {
+#ifndef HAVE_KARCHIVE
+    return false;
+#else
     qDebug() << Q_FUNC_INFO;
     QDataStream in(&m_bytes, QIODevice::ReadOnly);
     KCompressionDevice dev(in.device(), false, KCompressionDevice::CompressionType::None);
@@ -79,10 +88,14 @@ bool ZeppOSFirmwareInfo::isBrmZip()
     }
 
     return false;
+#endif // HAVE_KARCHIVE
 }
 
 bool ZeppOSFirmwareInfo::buildEpoUIHH()
 {
+#ifndef HAVE_KARCHIVE
+    return false;
+#else
     qDebug() << Q_FUNC_INFO;
     QDataStream in(&m_bytes, QIODevice::ReadOnly);
     KCompressionDevice dev(in.device(), false, KCompressionDevice::CompressionType::None);
@@ -119,10 +132,14 @@ bool ZeppOSFirmwareInfo::buildEpoUIHH()
 
     m_bytes = uih.toRawBytes();
     return true ;
+#endif // HAVE_KARCHIVE
 }
 
 bool ZeppOSFirmwareInfo::buildBrmUIHH()
 {
+#ifndef HAVE_KARCHIVE
+    return false;
+#else
     qDebug() << Q_FUNC_INFO;
     QDataStream in(&m_bytes, QIODevice::ReadOnly);
     KCompressionDevice dev(in.device(), false, KCompressionDevice::CompressionType::None);
@@ -153,6 +170,7 @@ bool ZeppOSFirmwareInfo::buildBrmUIHH()
 
     m_bytes = uih.toRawBytes();
     return true ;
+#endif // HAVE_KARCHIVE
 }
 
 void ZeppOSFirmwareInfo::determineFirmwareType()

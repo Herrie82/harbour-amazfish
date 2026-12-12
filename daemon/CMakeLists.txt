@@ -314,7 +314,17 @@ add_executable(harbour-amazfishd ${SOURCES} ${HEADERS}
 
 find_package(PkgConfig REQUIRED)
 find_package(Qt${QT_MAJOR} COMPONENTS Gui Widgets Positioning Network Sql REQUIRED)
-find_package(KF${QT_MAJOR}Archive REQUIRED)
+# KArchive (KZip) is only used to unpack firmware/resource bundles. Where it is
+# not available (e.g. LuneOS, which does not package it) build without it and
+# disable firmware/resource upload rather than failing the whole daemon.
+find_package(KF${QT_MAJOR}Archive)
+set(KARCHIVE_TARGET "")
+if(KF${QT_MAJOR}Archive_FOUND)
+    set(KARCHIVE_TARGET KF${QT_MAJOR}::Archive)
+    target_compile_definitions(harbour-amazfishd PRIVATE HAVE_KARCHIVE)
+else()
+    message(STATUS "KF${QT_MAJOR}Archive not found - firmware/resource upload will be disabled")
+endif()
 find_package(ZLIB REQUIRED)
 find_package(ICU REQUIRED COMPONENTS uc i18n data)
 
@@ -370,7 +380,7 @@ target_link_libraries(harbour-amazfishd
   libwatchfish libamazfish qble
   Qt${QT_MAJOR}::Gui Qt${QT_MAJOR}::Widgets Qt${QT_MAJOR}::Core Qt${QT_MAJOR}::Positioning Qt${QT_MAJOR}::Network
   Qt${QT_MAJOR}::Sql
-  KF${QT_MAJOR}::Archive
+  ${KARCHIVE_TARGET}
   ZLIB::ZLIB
   ICU::uc ICU::i18n ICU::data
 )

@@ -1,7 +1,9 @@
 #include "infinitimefirmwareinfo.h"
+#ifdef HAVE_KARCHIVE
 #include <KArchive>
 #include <kzip.h>
 #include <KCompressionDevice>
+#endif
 #include <QDebug>
 #include <QDataStream>
 #include <QRegularExpression>
@@ -27,6 +29,7 @@ void InfinitimeFirmwareInfo::determineFirmwareType()
     qDebug() << Q_FUNC_INFO << "Determining firmware type";
     m_type = Invalid;
 
+#ifdef HAVE_KARCHIVE
     if (m_bytes.startsWith(UCHARARR_TO_BYTEARRAY(ZIP_HEADER))) {
         QDataStream in(&m_bytes, QIODevice::ReadOnly);
         KCompressionDevice dev(in.device(), false, KCompressionDevice::CompressionType::None);
@@ -47,6 +50,7 @@ void InfinitimeFirmwareInfo::determineFirmwareType()
             }
         }
     }
+#endif // HAVE_KARCHIVE
 }
 
 void InfinitimeFirmwareInfo::determineFirmwareVersion()
@@ -56,6 +60,7 @@ void InfinitimeFirmwareInfo::determineFirmwareVersion()
         {
             m_version = "FW ()";
 
+#ifdef HAVE_KARCHIVE
             static QRegularExpression binNameVersionPattern(".*-((\\d+\\.){2}\\d+)\\.bin$");
             if (m_bytes.startsWith(UCHARARR_TO_BYTEARRAY(ZIP_HEADER))) {
                 QDataStream in(&m_bytes, QIODevice::ReadOnly);
@@ -73,6 +78,7 @@ void InfinitimeFirmwareInfo::determineFirmwareVersion()
                     }
                 }
             }
+#endif // HAVE_KARCHIVE
         }
         break;
     case Res_Compressed:
