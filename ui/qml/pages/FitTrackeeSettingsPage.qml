@@ -62,7 +62,7 @@ PagePL {
     Column
     {
         id: column
-        width: page.width
+        width: parent.width
         spacing: styler.themePaddingLarge
 
             TextFieldPL {
