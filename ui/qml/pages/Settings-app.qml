@@ -17,10 +17,9 @@ PagePL {
         anchors.top: parent.top
         anchors.margins: styler.themePaddingMedium
 
-        SectionHeaderPL {
+        FormGroupPL {
+            title: qsTr("Notifications")
             visible: supportsFeatureRefresh(Amazfish.FEATURE_ALERT)
-            text: qsTr("Notifications")
-        }
 
         TextSwitchPL {
             id: chkSilenceConnect
@@ -70,9 +69,10 @@ PagePL {
             text: qsTr("Simulate event reminder support")
         }
 
-        SectionHeaderPL {
-            text: qsTr("Refresh rates")
         }
+
+        FormGroupPL {
+            title: qsTr("Refresh rates")
 
         TextSwitchPL {
             id: chkAutoSyncData
@@ -101,9 +101,10 @@ PagePL {
             visible: supportsFeatureRefresh(Amazfish.FEATURE_EVENT_REMINDER)
         }
 
-        SectionHeaderPL {
-            text: qsTr("Charts")
         }
+
+        FormGroupPL {
+            title: qsTr("Charts")
 
         SliderPL {
             id: sldSleepDayBoundary
@@ -121,11 +122,11 @@ PagePL {
             anchors.leftMargin: styler.themePaddingMedium
             anchors.rightMargin: styler.themePaddingMedium
         }
-
-        SectionHeaderPL {
-            text: qsTr("Amazfish Service")
-            visible: (ENABLE_SYSTEMD === "YES")
         }
+
+        FormGroupPL {
+            title: qsTr("Amazfish Service")
+            visible: (ENABLE_SYSTEMD === "YES")
 
         TextSwitchPL {
             id: chkServiceEnabled
@@ -176,6 +177,7 @@ PagePL {
                     systemdServiceIface.call("Stop", ["replace"])
                 }
             }
+        }
         }
 
         ButtonPL {
