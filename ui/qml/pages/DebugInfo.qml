@@ -30,9 +30,8 @@ PagePL {
         anchors.margins: styler.themePaddingMedium
         spacing: styler.themePaddingLarge
 
-        SectionHeaderPL {
-            text: qsTr("Information")
-        }
+        FormGroupPL {
+            title: qsTr("Information")
 
         LabelPL {
             text: qsTr("Address: ") + AmazfishConfig.pairedAddress
@@ -77,6 +76,10 @@ PagePL {
             text: qsTr("GPS Ver: ") + DaemonInterfaceInstance.information(Amazfish.INFO_GPSVER)
             color: styler.themeSecondaryHighlightColor
         }
+        }
+
+        FormGroupPL {
+            title: qsTr("Last sync")
 
         Row {
             width: parent.width
@@ -90,7 +93,7 @@ PagePL {
 
             DateNavigation {
                 id: activityDateNav
-                width: parent.width / 2
+                width: parent.width / 3
                 onBackward: {
                     var d = new Date(activityDate);
                     d.setDate(day.getDate() - 1);
@@ -109,7 +112,7 @@ PagePL {
 
             LabelPL {
                 id: lblActivityTime
-                text: activityDate.toTimeString()
+                text: Qt.formatTime(activityDate, "HH:mm")
                 height: parent.height
             }
 
@@ -146,7 +149,7 @@ PagePL {
 
             DateNavigation {
                 id: sportDateNav
-                width: parent.width / 2
+                width: parent.width / 3
                 onBackward: {
                     var d = new Date(sportDate);
                     d.setDate(day.getDate() - 1);
@@ -165,7 +168,7 @@ PagePL {
 
             LabelPL {
                 id: lblSportTime
-                text: sportDate.toTimeString()
+                text: Qt.formatTime(sportDate, "HH:mm")
                 height: parent.height
             }
 
@@ -188,13 +191,14 @@ PagePL {
                 }
             }
         }
+        }
 
         SectionHeaderPL {
             text: qsTr("Function Tests")
         }
 
         Row {
-            width: page.width
+            width: parent.width
             spacing: styler.themePaddingLarge
             visible: supportsFeatureRefresh(Amazfish.FEATURE_ALERT)
 
