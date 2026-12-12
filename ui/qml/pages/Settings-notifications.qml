@@ -4,12 +4,26 @@ import "../components"
 import "../components/platform"
 
 DialogListPL {
+    id: notifPage
 
     title: qsTr("Notifications settings")
     acceptText: qsTr("Save Settings")
     onAccepted: {
         saveSettings();
     }
+
+    // webOS has no Save button: settings are live. On LuneOS each change is
+    // saved at once and the header Accept button is hidden. The other flavours
+    // keep the Save-on-accept dialog. IS_LUNEOS is a context property set in
+    // harbour-amazfish-ui.cpp.
+    property bool liveSave: (typeof IS_LUNEOS !== "undefined") && (IS_LUNEOS === "YES")
+    property bool hideAcceptButton: liveSave
+
+    // The list has one switch per app, added the first time that app sends a
+    // notification. It is empty until then, so explain that rather than show a
+    // blank page.
+    placeholderEnabled: settingsListModel.count === 0
+    placeholderText: qsTr("No notifications yet.\nEach app that sends you a notification is added here, with a switch to forward it to the watch or not.")
 
     model: ListModel {
         id: settingsListModel
@@ -25,6 +39,8 @@ DialogListPL {
             anchors.verticalCenter: parent.verticalCenter
             onCheckedChanged: {
                 settingsListModel.setProperty(index, "value", checked)
+                if (notifPage.liveSave)
+                    notifPage.saveSettings()
             }
 
         }
@@ -36,6 +52,8 @@ DialogListPL {
                 text: qsTr("Remove")
                 onClicked: {
                     settingsListModel.remove(index)
+                    if (notifPage.liveSave)
+                        notifPage.saveSettings()
                 }
             }
 
