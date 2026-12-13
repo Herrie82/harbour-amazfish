@@ -136,7 +136,7 @@ private:
 
     //Watchfish
     watchfish::MusicController m_musicController;
-#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION)
+#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION) || defined(flavor_luneos)
     watchfish::VoiceCallController m_voiceCallController;
 #endif
     watchfish::NotificationMonitor m_notificationMonitor;

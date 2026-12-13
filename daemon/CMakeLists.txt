@@ -354,6 +354,10 @@ elseif(FLAVOR STREQUAL "uuitk")
 
     target_include_directories(harbour-amazfishd PUBLIC ${LIBUSERMETRICSINPUT_INCLUDE_DIRS})
     target_link_libraries(harbour-amazfishd PUBLIC ${LIBUSERMETRICSINPUT_LIBRARIES})
+elseif(FLAVOR STREQUAL "luneos")
+    # LuneOS runs the upstream nemomobile voicecall-manager, so enable voicecall
+    # as well; the notification and music backends talk to webOS services.
+    set(WATCHFISH_FEATURES "notificationmonitor;music;calendar;voicecall;soundprofile")
 else()
     set(WATCHFISH_FEATURES "notificationmonitor;music;calendar;soundprofile")
 endif()

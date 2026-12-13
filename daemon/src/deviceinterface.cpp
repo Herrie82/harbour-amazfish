@@ -56,7 +56,7 @@ DeviceInterface::DeviceInterface()
     connect(&m_notificationMonitor, &watchfish::NotificationMonitor::notification, this, &DeviceInterface::onNotification);
 
     // Calls
-#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION)
+#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION) || defined(flavor_luneos)
     connect(&m_voiceCallController, &watchfish::VoiceCallController::ringingChanged, this, &DeviceInterface::onRingingChanged);
 #endif
     //Weather
@@ -284,7 +284,7 @@ void DeviceInterface::onNotification(watchfish::Notification *notification)
 
 void DeviceInterface::onRingingChanged()
 {
-#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION)
+#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION) || defined(flavor_luneos)
     qDebug() << Q_FUNC_INFO << m_voiceCallController.ringing();
 
     if (!m_device) {
@@ -486,7 +486,7 @@ void DeviceInterface::deviceEvent(AbstractDevice::Event event)
     case AbstractDevice::EVENT_APP_MUSIC:
         musicChanged();
         break;
-#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION)
+#if defined(MER_EDITION_SAILFISH) || defined(UUITK_EDITION) || defined(flavor_luneos)
     case AbstractDevice::EVENT_IGNORE_CALL:
         m_voiceCallController.silence();
         break;
