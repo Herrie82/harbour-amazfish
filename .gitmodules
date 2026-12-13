@@ -3,7 +3,7 @@
 	url = https://github.com/piggz/qble
 [submodule "daemon/libwatchfish"]
 	path = daemon/libwatchfish
-	url = https://github.com/piggz/libwatchfish.git
+	url = https://github.com/Herrie82/libwatchfish.git
 [submodule "daemon/Qt-AES"]
 	path = daemon/Qt-AES
 	url = https://github.com/bricke/Qt-AES/
