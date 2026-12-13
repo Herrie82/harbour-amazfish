@@ -4,7 +4,8 @@
     "type": "regular",
     "allowedNames": [
         "uk.co.piggz.amazfish",
-        "uk.co.piggz.amazfish.music"
+        "uk.co.piggz.amazfish.music",
+        "uk.co.piggz.amazfish.pim"
     ],
     "permissions": [
         {
@@ -18,6 +19,12 @@
             "service": "uk.co.piggz.amazfish.music",
             "outbound": [
                 "com.webos.service.mediacontroller"
+            ]
+        },
+        {
+            "service": "uk.co.piggz.amazfish.pim",
+            "outbound": [
+                "com.webos.service.db"
             ]
         }
     ]
